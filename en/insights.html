@@ -239,7 +239,8 @@
       // --- Load articles ---
       function isArticle(article) {
         if (!article || typeof article !== "object") return false;
-        var fields = ["id", "title", "summary", "date", "lang", "category", "platform", "url"];
+        if (typeof article.summary !== "string") return false;
+        var fields = ["id", "title", "date", "lang", "category", "platform", "url"];
         if (!fields.every(function (key) { return typeof article[key] === "string" && article[key].trim().length > 0; })) return false;
         if (!Object.prototype.hasOwnProperty.call(langLabels, article.lang) ||
             !Object.prototype.hasOwnProperty.call(categoryNames, article.category) ||
@@ -357,7 +358,7 @@
                 '<span>' + (platformNames[a.platform] || a.platform) + '</span>' +
               '</div>' +
               '<h2 lang="' + a.lang + '" class="text-lab-text" style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.45;">' + a.title + '</h2>' +
-              '<p lang="' + a.lang + '" class="text-lab-body" style="margin: 0; font-size: 15px;">' + a.summary + '</p>' +
+              (a.summary.trim() ? '<p lang="' + a.lang + '" class="text-lab-body" style="margin: 0; font-size: 15px;">' + a.summary + '</p>' : '') +
               '<span lang="' + a.lang + '" class="text-lab-accent group-hover:underline" style="margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600;">' + (ctaText[a.lang] || "Read more →") + '</span>' +
             '</a>';
           }).join("");

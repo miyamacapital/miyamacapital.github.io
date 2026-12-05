@@ -40,7 +40,7 @@ www.miyamacap.com/#subscribe ──POST──▶ Apps Script (doPost)
    部署後複製 `網頁應用程式網址`（以 `/exec` 結尾：`https://script.google.com/macros/s/…/exec`，Workspace 帳號有時會顯示成 `https://script.google.com/a/macros/miyamacap.com/s/…/exec`，兩種都可以；不是 `/dev`，也不是部署作業 ID），回到第 3 步填入 `WEB_APP_URL`，再執行一次 `setup` 確認「設定已齊全」。
 
    缺少公司郵寄地址、缺少有效的 `/exec` 網址時，訂閱申請會回覆尚未設定，不會建立待確認名單或寄出壞連結。已存在的退訂操作不會因寄信設定缺少而被擋住。
-6. **把網址填進網站**。在 `zh/index.html`、`en/index.html`、`jp/index.html` 三個檔案裡，把表單的 `action="__SUBSCRIBE_ENDPOINT__"` 換成同一個 `/exec` 網址，commit 並推上去。
+6. **啟用網站表單**。在 `zh/index.html`、`en/index.html`、`jp/index.html` 移除包住表單的 `<template>` 標籤，把 `action="__SUBSCRIBE_ENDPOINT__"` 換成同一個 `/exec` 網址，並在各頁的 `<head>` 加回 `<script src="/assets/subscribe.js" defer></script>`。更新「尚未開放」的文案並保留外部平台連結，再提交變更。
 7. **測試**。在網站上用自己的信箱訂閱一次，走完整個流程：
    - 應該收到確認信 → 點連結 → 瀏覽器網址列應該變成 `www.miyamacap.com/zh/subscribed.html?s=confirmed`（不是停在 script.google.com）→ 再收到一封「訂閱完成」信。
    - Sheet 的 `Subscribers` 多一列，`status` 從 `pending` 變成 `confirmed`。

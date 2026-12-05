@@ -67,7 +67,6 @@
       }
     </script>
     <script src="/assets/lab.js" defer></script>
-    <script src="/assets/subscribe.js" defer></script>
     <script src="/assets/lab-research.js" defer></script>
     <!-- Schema.org -->
     <script type="application/ld+json">
@@ -136,7 +135,7 @@
 <a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer">投資メモ</a>
 <a href="#founder">創業者</a>
 <a href="#contact">お問い合わせ</a>
-<a href="#subscribe">購読</a>
+<a href="#subscribe">配信プラットフォーム</a>
 </nav>
 </div>
 </header>
@@ -149,8 +148,7 @@
 <p class="text-lab-body" style="margin: 0; max-width: 34em; font-size: clamp(18px, 1.6vw, 21px);">自己資本でグローバルマクロ市場に投資し、同じプロセスから生まれたリサーチを公開しています。</p>
 <p class="text-lab-muted" style="margin: 0; font-size: 15px;">グローバルカバレッジ｜コア：米国 / 台湾 / 日本</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-<a href="#subscribe" class="rounded-lab-button bg-lab-accent text-lab-card" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">無料でリサーチを購読</a>
-<a href="#research" class="rounded-lab-button border border-lab-outline bg-lab-card text-lab-text" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">最新レポートを読む</a>
+<a href="#research" class="rounded-lab-button bg-lab-accent text-lab-card" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">最新のリサーチを読む</a>
 <a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer" class="lab-tap text-lab-accent underline" style="padding: 0 8px; font-size: 15px; font-weight: 600;">投資メモを読む</a>
 </div>
 </section>
@@ -351,10 +349,16 @@
 <section id="subscribe" class="lab-surface-dark bg-lab-dark text-lab-card">
 <div class="max-w-lab-content box-content px-lab-gutter" style="margin: 0 auto; padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px 64px; align-items: start;">
 <div style="display: flex; flex-direction: column; gap: 10px;">
-<h2 class="text-lab-h2" style="margin: 0; font-weight: 700; letter-spacing: -0.01em;"><span>Miyama のリサーチを購読</span></h2>
-<p class="text-lab-on-dark" style="margin: 0; font-size: 17px;">無料。リサーチレポート（PDF）を不定期でメールにお届けします。</p>
-<p class="text-lab-on-dark-muted" style="margin: 0; font-size: 14px;">送信後、メールに届く確認リンクをクリックしてください。すべてのメールからメール内のリンクから購読を解除できます。</p>
+<h2 class="text-lab-h2" style="margin: 0; font-weight: 700; letter-spacing: -0.01em;"><span>Miyama のリサーチをフォロー</span></h2>
+<p class="text-lab-on-dark" style="margin: 0; font-size: 17px;">公式サイトでのメール購読は現在受け付けていません。以下のプラットフォームでリサーチをお読みいただけます。</p>
 </div>
+<nav class="lab-platform-links text-lab-on-dark" aria-label="配信プラットフォーム">
+<a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer" class="underline">note（日本語）</a>
+<a href="https://memos.miyamacap.com/" target="_blank" rel="noopener noreferrer" class="underline">Substack（英語）</a>
+<a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer" class="underline">Vocus（繁体字中国語）</a>
+</nav>
+<!-- Keep the email form inert until the Apps Script endpoint is ready. -->
+<template>
 <form id="research-subscription" class="lab-form" action="__SUBSCRIBE_ENDPOINT__" method="post" data-messages='{"sending": "送信中…", "check": "メールをお送りしました。メール内の案内に従って購読を完了してください。", "invalid_email": "有効なメールアドレスを入力してください。", "name_required": "お名前を入力してください。", "consent_required": "プライバシーポリシーへの同意にチェックを入れてください。", "error": "送信に失敗しました。しばらくしてから再度お試しいただくか、connect@miyamacap.com までご連絡ください。", "unconfigured": "購読フォームは近日公開予定です。それまでは下記のプラットフォームで最新リサーチをお読みください。", "name_invalid": "お名前にはウェブアドレスを含めないでください。"}'>
 <div class="lab-field">
 <label for="sub-name">お名前</label>
@@ -375,9 +379,9 @@
 <label class="lab-consent"><input type="checkbox" name="consent" value="on" required><span>上記の情報を Miyama Capital が<a href="/jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー<span class="lab-sr-only">（新しいウィンドウで開きます）</span></a>に基づきリサーチレポート送付のために取り扱うことに同意します。いつでも購読を解除できます。</span></label>
 <button type="submit">リサーチレポートを購読する</button>
 <p id="subscription-status" class="lab-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<p class="lab-form-alt" style="margin: 0;"><a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer">note</a>、<a href="https://memos.miyamacap.com/" target="_blank" rel="noopener noreferrer">Substack</a>（英語）、<a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer">Vocus</a>（繁体中国語）でもお読みいただけます。</p>
 </div>
 </form>
+</template>
 </div>
 </section>
 

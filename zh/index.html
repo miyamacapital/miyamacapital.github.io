@@ -67,7 +67,6 @@
       }
     </script>
     <script src="/assets/lab.js" defer></script>
-    <script src="/assets/subscribe.js" defer></script>
     <script src="/assets/lab-research.js" defer></script>
     <!-- Schema.org Structured Data (繁中版) -->
     <script type="application/ld+json">
@@ -118,7 +117,7 @@
 <a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer">投資備忘錄</a>
 <a href="#founder">創辦人觀點</a>
 <a href="#contact">聯絡</a>
-<a href="#subscribe">訂閱研究</a>
+<a href="#subscribe">研究平台</a>
 </nav>
 </div>
 </header>
@@ -131,8 +130,7 @@
 <p class="text-lab-body" style="margin: 0; max-width: 34em; font-size: clamp(18px, 1.6vw, 21px);">我們以自有資本投資全球宏觀市場，並公開發表同一套流程產出的研究。</p>
 <p class="text-lab-muted" style="margin: 0; font-size: 15px;">全球佈局｜核心：美／台／日</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-<a href="#subscribe" class="rounded-lab-button bg-lab-accent text-lab-card" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">免費訂閱研究</a>
-<a href="#research" class="rounded-lab-button border border-lab-outline bg-lab-card text-lab-text" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">閱讀最新報告</a>
+<a href="#research" class="rounded-lab-button bg-lab-accent text-lab-card" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; font-weight: 600; text-decoration: none;">閱讀最新研究</a>
 <a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer" class="lab-tap text-lab-accent underline" style="padding: 0 8px; font-size: 15px; font-weight: 600;">閱讀備忘錄</a>
 </div>
 </section>
@@ -336,10 +334,16 @@
 <section id="subscribe" class="lab-surface-dark bg-lab-dark text-lab-card">
 <div class="max-w-lab-content box-content px-lab-gutter" style="margin: 0 auto; padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px 64px; align-items: start;">
 <div style="display: flex; flex-direction: column; gap: 10px;">
-<h2 class="text-lab-h2" style="margin: 0; font-weight: 700; letter-spacing: -0.01em;"><span>訂閱 Miyama 研究</span></h2>
-<p class="text-lab-on-dark" style="margin: 0; font-size: 17px;">免費。我們會不定期把研究報告（PDF）寄到您的信箱。</p>
-<p class="text-lab-on-dark-muted" style="margin: 0; font-size: 14px;">送出後請到信箱點選確認連結。每封信都附有取消訂閱連結。</p>
+<h2 class="text-lab-h2" style="margin: 0; font-weight: 700; letter-spacing: -0.01em;"><span>追蹤 Miyama 研究</span></h2>
+<p class="text-lab-on-dark" style="margin: 0; font-size: 17px;">官網電子郵件訂閱尚未開放。您可以在以下平台閱讀與追蹤研究。</p>
 </div>
+<nav class="lab-platform-links text-lab-on-dark" aria-label="研究平台">
+<a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer" class="underline">方格子（繁體中文）</a>
+<a href="https://memos.miyamacap.com/" target="_blank" rel="noopener noreferrer" class="underline">Substack（英文）</a>
+<a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer" class="underline">note（日文）</a>
+</nav>
+<!-- Keep the email form inert until the Apps Script endpoint is ready. -->
+<template>
 <form id="research-subscription" class="lab-form" action="__SUBSCRIBE_ENDPOINT__" method="post" data-messages='{"sending": "送出中…", "check": "我們已寄一封信到您的信箱，請依信中說明完成訂閱。", "invalid_email": "請輸入有效的電子郵件。", "name_required": "請填寫姓名。", "consent_required": "請勾選同意隱私權政策。", "error": "送出失敗，請稍後再試，或來信 connect@miyamacap.com。", "unconfigured": "訂閱表單即將開放。目前可先在下方平台閱讀最新研究。", "name_invalid": "姓名請勿包含網址。"}'>
 <div class="lab-field">
 <label for="sub-name">姓名</label>
@@ -360,9 +364,9 @@
 <label class="lab-consent"><input type="checkbox" name="consent" value="on" required><span>我同意 Miyama Capital 依<a href="/zh/privacy.html" target="_blank" rel="noopener">隱私權政策<span class="lab-sr-only">（另開新視窗）</span></a>處理上述資料，用於寄送研究報告。可隨時取消訂閱。</span></label>
 <button type="submit">訂閱研究報告</button>
 <p id="subscription-status" class="lab-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<p class="lab-form-alt" style="margin: 0;">也可以在 <a href="https://vocus.cc/salon/miyama-capital" target="_blank" rel="noopener noreferrer">方格子</a>、<a href="https://memos.miyamacap.com/" target="_blank" rel="noopener noreferrer">Substack</a>（英文）或 <a href="https://note.com/miyamacapitaljp" target="_blank" rel="noopener noreferrer">note</a>（日文）閱讀。</p>
 </div>
 </form>
+</template>
 </div>
 </section>
 
