@@ -1,0 +1,133 @@
+/* Shared base styles for the "lab" design. Page-specific layout stays inline. */
+html { text-wrap: pretty; }
+body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Japanese pages use Japanese glyph forms instead of the Traditional Chinese stack. */
+html[lang="ja"] .font-lab-sans { font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; }
+html[lang="ja"] .font-lab-mono { font-family: "JetBrains Mono", "Noto Sans JP", monospace; }
+
+/* Standalone controls get a 44px target; links inside sentences stay inline (WCAG 2.5.8 exempts them). */
+button, nav a, .lab-tap, .lab-action {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+}
+p a { text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #4F46E5;
+  outline-offset: 4px;
+}
+footer a:focus-visible, .lab-surface-dark a:focus-visible {
+  outline-color: #CBD5E1;
+}
+h1 span, h2 span, h3 span { display: inline-block; }
+
+.lab-header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+.lab-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lab-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.lab-languages a { justify-content: center; }
+.lab-action { justify-content: center; padding: 0 20px; font-size: 15px; font-weight: 600; text-decoration: none; }
+/* button.* outranks Tailwind preflight's [type='button'] reset, which is injected after this file. */
+button.lab-menu-toggle {
+  display: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 12px; margin-top: 12px; border-top: 1px solid #E2E8F0; }
+.lab-navigation a { color: #475569; text-decoration: none; font-size: 15px; font-weight: 500; }
+.lab-navigation a:hover { color: #4F46E5; text-decoration: underline; }
+.lab-navigation a[aria-current="page"] { color: #0F172A; font-weight: 600; }
+.lab-platform-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Subscription form (sits on the dark #subscribe section). */
+.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px 16px; }
+.lab-form .lab-field-wide, .lab-form .lab-form-foot { grid-column: 1 / -1; }
+.lab-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lab-field label { font-size: 14px; color: #CBD5E1; }
+.lab-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #94A3B8;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font: inherit;
+  font-size: 16px;
+}
+.lab-field input::placeholder { color: #64748B; opacity: 1; }
+.lab-field input:focus-visible { outline: 3px solid #A5B4FC; outline-offset: 2px; }
+.lab-form-foot { display: flex; flex-direction: column; gap: 14px; }
+.lab-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #CBD5E1; line-height: 1.5; }
+.lab-consent input { flex: 0 0 auto; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #4F46E5; }
+.lab-consent a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 0.2em; }
+.lab-field input[aria-invalid="true"] { border-color: #FDBA74; box-shadow: 0 0 0 1px #FDBA74; }
+.lab-surface-dark button:focus-visible, .lab-consent input:focus-visible, .lab-form-status:focus-visible { outline: 3px solid #A5B4FC; outline-offset: 3px; }
+.lab-form input:disabled { opacity: 0.55; cursor: not-allowed; }
+.lab-form button[type="submit"] {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-form button[type="submit"][aria-disabled="true"] { opacity: 0.65; cursor: progress; }
+/* Always rendered (never display:none) so live-region announcements are reliable. */
+.lab-form-status { margin: 0; min-height: 1.5em; font-size: 15px; line-height: 1.5; color: #CBD5E1; }
+.lab-form-status[data-state="error"] { color: #FDBA74; }
+.lab-form-status[data-state="ok"] { color: #A5B4FC; }
+.lab-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.lab-form-alt { font-size: 14px; color: #94A3B8; }
+.lab-form-alt a { color: #CBD5E1; }
+/* The status action has inline layout styles; hidden must still remove it. */
+#status-retry[hidden] { display: none !important; }
+.lab-footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+/* Phones: collapse the main nav behind a menu button (only once lab.js can toggle it).
+   The header contact button is dropped there; Contact stays in the menu. */
+@media (max-width: 767px) {
+  .lab-brand { flex: 1 1 100%; }
+  .lab-header-actions .lab-action { display: none; }
+  .lab-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .js button.lab-menu-toggle { display: inline-flex; }
+  .js .lab-navigation:not(.is-open) { display: none; }
+}
+
+/* Narrow phones show the menu icon only; the label stays as the accessible name. */
+@media (max-width: 359px) {
+  .lab-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 399px) {
+  html[lang="ja"] .lab-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+.lab-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Skip link: visible only when focused. */
+.lab-skip { position: absolute; left: 16px; top: -100px; z-index: 50; padding: 10px 16px; border-radius: 8px; background: #0F172A; color: #FFFFFF; font-weight: 600; text-decoration: none; }
+.lab-skip:focus { top: 16px; outline: 3px solid #A5B4FC; outline-offset: 2px; }
+/* Subscription form before the backend is deployed: a calm notice, not an alert. */
+.lab-form-status[data-state="muted"] { color: #CBD5E1; }
+/* The hidden attribute must win over the form's own display rules (used before the backend is deployed). */
+.lab-form [hidden] { display: none !important; }
